@@ -1,0 +1,20 @@
+{
+  "name": "invoice_3",
+  "sender": "invoice@vendorco.test",
+  "kind": "invoice",
+  "body_text": "Supplier invoice INV-03\n",
+  "expected": {
+    "partner": "VendorCo Ltd",
+    "reference": "INV-03",
+    "layout": "pdf",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 1,
+        "unit": "pcs",
+        "serials": [],
+        "price": 12.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+Supplier: VendorCo Ltd
+VAT: VEN123456
+Tax Invoice No: INV-01
+2 pcs A-CODE-100 Item 7731 @ 12.5

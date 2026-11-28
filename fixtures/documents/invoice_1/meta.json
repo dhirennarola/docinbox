@@ -1,0 +1,20 @@
+{
+  "name": "invoice_1",
+  "sender": "invoice@vendorco.test",
+  "kind": "invoice",
+  "body_text": "Supplier: VendorCo Ltd\nVAT: VEN123456\nTax Invoice No: INV-01\n2 pcs A-CODE-100 Item 7731 @ 12.5\n",
+  "expected": {
+    "partner": "VendorCo Ltd",
+    "reference": "INV-01",
+    "layout": "text",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 2,
+        "unit": "pcs",
+        "serials": [],
+        "price": 12.5
+      }
+    ]
+  }
+}

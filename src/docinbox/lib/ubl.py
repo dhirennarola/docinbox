@@ -11,7 +11,7 @@ LINE_TAGS = {
 }
 PARTY_TAGS = {
     "Order": "BuyerCustomerParty",
-    "Invoice": "AccountingCustomerParty",
+    "Invoice": "AccountingSupplierParty",
     "DespatchAdvice": "DespatchSupplierParty",
 }
 
@@ -45,12 +45,9 @@ def parse_ubl(content):
     line_tag, qty_tag = LINE_TAGS[kind_name]
     party = root.find(f"{{*}}{PARTY_TAGS[kind_name]}/{{*}}Party")
     result = {
-        "kind": (
-            "dispatch" if kind_name == "DespatchAdvice"
-            else "invoice" if kind_name == "Invoice"
-            else "order"
-        ),
-        "customer_name": _first(party, "{*}PartyName/{*}Name") or _first(party, "{*}PartyLegalEntity/{*}RegistrationName"),
+        "kind": ("dispatch" if kind_name == "DespatchAdvice" else "invoice" if kind_name == "Invoice" else "order"),
+        "customer_name": _first(party, "{*}PartyName/{*}Name")
+        or _first(party, "{*}PartyLegalEntity/{*}RegistrationName"),
         "customer_vat": "".join(ch for ch in _first(party, "{*}PartyTaxScheme/{*}CompanyID").upper() if ch.isalnum()),
         "customer_ref": _first(root, "{*}ID"),
         "from_xml": True,
@@ -67,7 +64,10 @@ def parse_ubl(content):
         if qty is None:
             continue
         item = item_holder.find("{*}Item")
-        seller, buyer = _first(item, "{*}SellersItemIdentification/{*}ID"), _first(item, "{*}BuyersItemIdentification/{*}ID")
+        seller, buyer = (
+            _first(item, "{*}SellersItemIdentification/{*}ID"),
+            _first(item, "{*}BuyersItemIdentification/{*}ID"),
+        )
         barcode = _first(item, "{*}StandardItemIdentification/{*}ID")
         serials = []
         if item is not None:
@@ -77,15 +77,21 @@ def parse_ubl(content):
                     serials.append(serial)
         # In an order the customer's own code is the buyer's one; our code is the seller's one.
         codes = [value for value in (buyer, seller) if value]
-        result["lines"].append({
-            "code": codes[0] if codes else "",
-            "alt_codes": codes[1:],
-            "barcode": barcode if barcode.isdigit() else "",
-            "description": _first(item, "{*}Name") or _first(item, "{*}Description"),
-            "qty": qty,
-            "unit": UNECE.get(qty_node.get("unitCode", ""), (qty_node.get("unitCode") or "").lower()) if qty_node is not None else "",
-            "price": _number(_first(node, "{*}Price/{*}PriceAmount") or _first(item_holder, "{*}Price/{*}PriceAmount")),
-            "serials": serials,
-            "conf": 98,
-        })
+        result["lines"].append(
+            {
+                "code": codes[0] if codes else "",
+                "alt_codes": codes[1:],
+                "barcode": barcode if barcode.isdigit() else "",
+                "description": _first(item, "{*}Name") or _first(item, "{*}Description"),
+                "qty": qty,
+                "unit": UNECE.get(qty_node.get("unitCode", ""), (qty_node.get("unitCode") or "").lower())
+                if qty_node is not None
+                else "",
+                "price": _number(
+                    _first(node, "{*}Price/{*}PriceAmount") or _first(item_holder, "{*}Price/{*}PriceAmount")
+                ),
+                "serials": serials,
+                "conf": 98,
+            }
+        )
     return result
