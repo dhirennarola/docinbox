@@ -78,15 +78,46 @@ Every value is an object: `{"value": ..., "confidence": 0-100, "reason": "..."}`
 docinbox-mcp
 ```
 
+Requires `pip install "docinbox[mcp]"` (MCP Python SDK 2.x).
+
 Tools (stdio):
 
 - `read_document` — read a file; returns JSON (read-only on your files)
 - `learn_correction` — save sender rules (writes only the learning store)
 - `list_senders` — list known sender emails
 
+## Use it with Claude
+
+Add DocInbox to [Claude Code](https://docs.anthropic.com/en/docs/claude-code/mcp) (stdio):
+
+```bash
+claude mcp add docinbox -- docinbox-mcp
+```
+
+Or add this to **Claude Desktop** (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "docinbox": {
+      "command": "docinbox-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Use the full path to `docinbox-mcp` if it is not on your `PATH`. Nothing is sent to the network unless a tool call sets `allow_ai` to true and you have configured an API key.
+
+## Limits
+
+- One file per read; attachments are read in order until lines are found.
+- Maximum file size: 25 MiB (larger files are rejected with a plain error).
+- AI extraction is off unless you opt in (`--allow-ai` or MCP `allow_ai`).
+
 ## Fixtures and accuracy
 
-Fictional sample documents live under `fixtures/documents/` (40 files across five formats).
+Fictional sample documents live under `fixtures/documents/` (50 files: customer orders, supplier invoices, and dispatch notes across five formats).
 
 Regenerate files:
 
