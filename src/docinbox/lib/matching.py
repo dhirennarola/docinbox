@@ -26,7 +26,9 @@ def _numbers(token_set):
 
 def build_index(products):
     """products: list of dicts with id, name. Returns entries ready for rank_by_name."""
-    return [{"id": p["id"], "name": p["name"], "tokens": tokens(p["name"]), "norm": norm_key(p["name"])} for p in products]
+    return [
+        {"id": p["id"], "name": p["name"], "tokens": tokens(p["name"]), "norm": norm_key(p["name"])} for p in products
+    ]
 
 
 def name_score(query_tokens, query_norm, entry):

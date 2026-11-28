@@ -8,18 +8,72 @@ import re
 from datetime import date
 
 MONTHS = {
-    "jan": 1, "january": 1, "januar": 1, "janvier": 1, "enero": 1, "januari": 1,
-    "feb": 2, "february": 2, "februar": 2, "fevrier": 2, "février": 2, "febrero": 2, "februari": 2,
-    "mar": 3, "march": 3, "märz": 3, "maerz": 3, "mars": 3, "marzo": 3, "maart": 3,
-    "apr": 4, "april": 4, "avril": 4, "abril": 4,
-    "may": 5, "mai": 5, "mayo": 5, "mei": 5,
-    "jun": 6, "june": 6, "juni": 6, "juin": 6, "junio": 6,
-    "jul": 7, "july": 7, "juli": 7, "juillet": 7, "julio": 7,
-    "aug": 8, "august": 8, "août": 8, "aout": 8, "agosto": 8, "augustus": 8,
-    "sep": 9, "sept": 9, "september": 9, "septembre": 9, "septiembre": 9,
-    "oct": 10, "october": 10, "oktober": 10, "octobre": 10, "octubre": 10, "okt": 10,
-    "nov": 11, "november": 11, "novembre": 11, "noviembre": 11,
-    "dec": 12, "december": 12, "dezember": 12, "décembre": 12, "decembre": 12, "diciembre": 12, "dez": 12,
+    "jan": 1,
+    "january": 1,
+    "januar": 1,
+    "janvier": 1,
+    "enero": 1,
+    "januari": 1,
+    "feb": 2,
+    "february": 2,
+    "februar": 2,
+    "fevrier": 2,
+    "février": 2,
+    "febrero": 2,
+    "februari": 2,
+    "mar": 3,
+    "march": 3,
+    "märz": 3,
+    "maerz": 3,
+    "mars": 3,
+    "marzo": 3,
+    "maart": 3,
+    "apr": 4,
+    "april": 4,
+    "avril": 4,
+    "abril": 4,
+    "may": 5,
+    "mai": 5,
+    "mayo": 5,
+    "mei": 5,
+    "jun": 6,
+    "june": 6,
+    "juni": 6,
+    "juin": 6,
+    "junio": 6,
+    "jul": 7,
+    "july": 7,
+    "juli": 7,
+    "juillet": 7,
+    "julio": 7,
+    "aug": 8,
+    "august": 8,
+    "août": 8,
+    "aout": 8,
+    "agosto": 8,
+    "augustus": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "septembre": 9,
+    "septiembre": 9,
+    "oct": 10,
+    "october": 10,
+    "oktober": 10,
+    "octobre": 10,
+    "octubre": 10,
+    "okt": 10,
+    "nov": 11,
+    "november": 11,
+    "novembre": 11,
+    "noviembre": 11,
+    "dec": 12,
+    "december": 12,
+    "dezember": 12,
+    "décembre": 12,
+    "decembre": 12,
+    "diciembre": 12,
+    "dez": 12,
 }
 _MONTH_WORD = r"[A-Za-zéûä]{3,10}\.?"
 
@@ -50,7 +104,28 @@ _MON_D_Y_RE = re.compile(rf"({_MONTH_WORD})[ \-]?(\d{{1,2}})(?:st|nd|rd|th)?[, \
 
 _OCR_ZERO_RE = re.compile(r"(?<=[\d.,])[Oo](?=[\d.,]|$)")
 _OCR_ONE_RE = re.compile(r"(?<=[\d.,])[lI|](?=[\d.,]|$)")
-EURO_VAT_PREFIXES = ("AT", "BE", "CY", "DE", "EE", "EL", "ES", "FI", "FR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK")
+EURO_VAT_PREFIXES = (
+    "AT",
+    "BE",
+    "CY",
+    "DE",
+    "EE",
+    "EL",
+    "ES",
+    "FI",
+    "FR",
+    "HR",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PT",
+    "SI",
+    "SK",
+)
 
 CURRENCY_SYMBOLS = {"€": "EUR", "£": "GBP", "₹": "INR", "$": "USD"}
 CURRENCY_CODES = _CODES.split("|")
@@ -61,7 +136,7 @@ VAT_RE = re.compile(
     r"[ ]?[0-9][0-9A-Z.\-]{6,13}[0-9A-Z]"
     r"|\d{2}[A-Z]{5}\d{4}[A-Z]\d[A-Z0-9]{2}"  # India GSTIN
     r"|\d{2}-\d{7}"  # US EIN
-    r"|\d{15}"       # Gulf tax number
+    r"|\d{15}"  # Gulf tax number
     r")\b"
 )
 
@@ -86,6 +161,7 @@ def parse_amount(text):
 def _amount_from_match(match):
     raw = re.sub(r"[ '’ ]", "", match.group("num"))
     last_comma, last_dot = raw.rfind(","), raw.rfind(".")
+    decimal_sep: str | None
     if last_comma >= 0 and last_dot >= 0:
         decimal_sep = "," if last_comma > last_dot else "."
     elif last_comma >= 0 or last_dot >= 0:
@@ -135,7 +211,7 @@ def find_dates(text, order="dmy"):
     """Return (iso_date, start, end) for each date found, in text order.
     `order` decides how 03/04/2026 is read: dmy (day first) or mdy (month first)."""
     found = []
-    taken = []
+    taken: list[tuple[int, int]] = []
 
     def add(iso, match):
         if iso and not any(s < match.end() and match.start() < e for s, e in taken):
@@ -151,13 +227,13 @@ def find_dates(text, order="dmy"):
             day, month = month, day
         add(_valid(year, month, day), match)
     for match in _D_MON_Y_RE.finditer(text):
-        month = MONTHS.get(match[2].lower().rstrip("."))
-        if month:
-            add(_valid(int(match[3]), month, int(match[1])), match)
+        month_num = MONTHS.get(match[2].lower().rstrip("."))
+        if month_num is not None:
+            add(_valid(int(match[3]), month_num, int(match[1])), match)
     for match in _MON_D_Y_RE.finditer(text):
-        month = MONTHS.get(match[1].lower().rstrip("."))
-        if month:
-            add(_valid(int(match[3]), month, int(match[2])), match)
+        month_num = MONTHS.get(match[1].lower().rstrip("."))
+        if month_num is not None:
+            add(_valid(int(match[3]), month_num, int(match[2])), match)
     return sorted(found, key=lambda item: item[1])
 
 
@@ -193,7 +269,7 @@ def find_vats(text):
 
 def find_currency(text):
     """Return the most frequent currency in the text, or None."""
-    counts = {}
+    counts: dict[str, int] = {}
     for symbol, code in CURRENCY_SYMBOLS.items():
         if symbol in text:
             counts[code] = counts.get(code, 0) + text.count(symbol)
@@ -201,10 +277,13 @@ def find_currency(text):
         hits = len(re.findall(rf"\b{code}\b", text))
         if hits:
             counts[code] = counts.get(code, 0) + hits + 1
-    return max(counts, key=counts.get) if counts else None
+    return max(counts, key=lambda code: counts[code]) if counts else None
 
 
 def same_text(left, right):
     """Compare two text values, ignoring case, spaces and punctuation."""
-    clean = lambda value: re.sub(r"[\W_]+", "", (value or "").casefold())
+
+    def clean(value):
+        return re.sub(r"[\W_]+", "", (value or "").casefold())
+
     return clean(left) == clean(right)

@@ -1,8 +1,8 @@
 """Match extracted lines to catalogue products with confidence and reason."""
 
+from .learn import LearnStore
 from .lib import matching
 from .lib.units import unit_kind
-from .learn import LearnStore
 
 
 def _resolve_catalogue_code(catalogue, code):
@@ -13,11 +13,7 @@ def _resolve_catalogue_code(catalogue, code):
     if found:
         product = found[0]
         conf = 95 if len(found) == 1 else 60
-        reason = (
-            f"Matches catalogue code {code}"
-            if len(found) == 1
-            else f"Code {code} matches several catalogue items"
-        )
+        reason = f"Matches catalogue code {code}" if len(found) == 1 else f"Code {code} matches several catalogue items"
         return product, conf, reason
     for product in catalogue["products"]:
         if matching.norm_key(product["code"]) == key:
@@ -61,7 +57,7 @@ def match_line(line, catalogue, customer_codes, sender_email, learn_store: Learn
                     break
 
     if not product:
-        for code in [line.get("code")] + list(line.get("alt_codes") or []):
+        for code in [line.get("code"), *list(line.get("alt_codes") or [])]:
             if code:
                 product, confidence, reason = _resolve_catalogue_code(catalogue, code)
                 if product:
@@ -92,7 +88,7 @@ def match_line(line, catalogue, customer_codes, sender_email, learn_store: Learn
         qty = round(qty * factor_rule["factor"], 4)
         reason = (reason or "") + f" Quantity times {factor_rule['factor']}, as learned."
 
-    kind, size = unit_kind(line.get("unit"))
+    kind, _size = unit_kind(line.get("unit"))
     unit_text = line.get("unit") or ""
     unit_confidence = 90
     unit_reason = "Unit read from document"
@@ -107,10 +103,7 @@ def match_line(line, catalogue, customer_codes, sender_email, learn_store: Learn
         reason = (reason or "") + " Price learned from a correction."
 
     read_conf = line.get("conf", 100)
-    if product:
-        confidence = min(confidence, read_conf + 20)
-    else:
-        confidence = 0
+    confidence = min(confidence, read_conf + 20) if product else 0
 
     return {
         "source_code": line.get("code") or "",
@@ -131,7 +124,9 @@ def match_line(line, catalogue, customer_codes, sender_email, learn_store: Learn
 
 def match_all(extracted, catalogue, customer_codes, sender_email, learn_store):
     party_name, party_conf, party_reason = match_party(extracted, sender_email, learn_store)
-    lines = [match_line(line, catalogue, customer_codes, sender_email, learn_store) for line in extracted.get("lines") or []]
+    lines = [
+        match_line(line, catalogue, customer_codes, sender_email, learn_store) for line in extracted.get("lines") or []
+    ]
     return {
         "party_name": party_name,
         "party_confidence": party_conf,

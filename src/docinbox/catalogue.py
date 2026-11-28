@@ -19,7 +19,7 @@ def _read_csv(path):
 
 def _field(row, *names):
     for name in names:
-        if name in row and row[name]:
+        if row.get(name):
             return str(row[name]).strip()
         for key, value in row.items():
             if key and key.strip().lower() == name.lower() and value:
@@ -37,7 +37,9 @@ def load_catalogue(path):
         if not code and not name:
             continue
         products.append({"id": index + 1, "code": code, "barcode": barcode, "name": name or code})
-    by_code, by_barcode, by_id = {}, {}, {}
+    by_code: dict[str, list] = {}
+    by_barcode: dict[str, dict] = {}
+    by_id: dict[int, dict] = {}
     for product in products:
         by_id[product["id"]] = product
         if product["code"]:
@@ -53,7 +55,7 @@ def load_customer_codes(path):
 
     CSV columns: sender, customer_code, catalogue_code (names are flexible).
     """
-    mapped = {}
+    mapped: dict[str, dict[str, str]] = {}
     if not path:
         return mapped
     for row in _read_csv(path):

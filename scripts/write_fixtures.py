@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """Write fixture files under fixtures/documents/."""
 
+import sys
 from pathlib import Path
 
 from fpdf import FPDF
 
-import sys
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
-from fixtures_data import all_fixtures  # noqa: E402
+from fixtures_data import all_fixtures
 
 OUT = ROOT / "fixtures" / "documents"
 

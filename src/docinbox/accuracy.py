@@ -1,7 +1,5 @@
 """Score extracted JSON against fixture expectations."""
 
-from pathlib import Path
-
 from .learn import LearnStore
 from .pipeline import process
 
@@ -55,7 +53,7 @@ def score_fixture(doc, fixture):
         detail.append((fixture["name"], "line_count", f"{len(got_lines)} vs {len(exp_lines)}"))
         total += len(exp_lines) * len(ORDER_LINE_FIELDS)
         return hits, total, detail
-    for gline, eline in zip(got_lines, exp_lines):
+    for gline, eline in zip(got_lines, exp_lines, strict=False):
         fields = list(ORDER_LINE_FIELDS)
         if fixture["kind"] == "dispatch":
             fields = [f for f in fields if f != "price"]
@@ -80,10 +78,7 @@ def score_fixture(doc, fixture):
             detail.append((fixture["name"], "qty", f"{got_qty} vs {exp_qty}"))
         exp_unit = _norm_unit(eline.get("unit", ""))
         got_unit = _norm_unit(_field(gline, "unit"))
-        if exp_unit in SINGLE_UNITS:
-            unit_ok = got_unit in SINGLE_UNITS
-        else:
-            unit_ok = got_unit == exp_unit
+        unit_ok = got_unit in SINGLE_UNITS if exp_unit in SINGLE_UNITS else got_unit == exp_unit
         if unit_ok:
             hits += 1
         else:
@@ -106,7 +101,8 @@ def score_fixture(doc, fixture):
 
 
 def score_all(fixtures, catalogue_path, docs_root, store: LearnStore):
-    all_hits, all_total, by_layout = 0, 0, {}
+    all_hits, all_total = 0, 0
+    by_layout: dict[str, dict] = {}
     for fixture in fixtures:
         path, body = fixture_path(docs_root, fixture)
         if not path or not path.exists():
@@ -135,7 +131,7 @@ def score_all(fixtures, catalogue_path, docs_root, store: LearnStore):
 def apply_one_correction_per_sender(fixtures, catalogue_path, docs_root, store: LearnStore):
     import json
 
-    by_sender = {}
+    by_sender: dict[str, list] = {}
     for fixture in fixtures:
         by_sender.setdefault(fixture["sender"], []).append(fixture)
     for sender, items in sorted(by_sender.items()):
@@ -148,7 +144,7 @@ def apply_one_correction_per_sender(fixtures, catalogue_path, docs_root, store: 
         corrected = json.loads(json.dumps(extracted))
         if expected.get("partner"):
             corrected["party"]["name"]["value"] = expected["partner"]
-        for cline, eline in zip(corrected.get("lines") or [], expected.get("lines") or []):
+        for cline, eline in zip(corrected.get("lines") or [], expected.get("lines") or [], strict=False):
             code = eline.get("product_code")
             if code:
                 cline["product_code"]["value"] = code

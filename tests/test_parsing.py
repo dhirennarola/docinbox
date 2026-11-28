@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from docinbox.lib import reader, text_rows, ubl
-from docinbox.lib.reader import STEP_STRUCTURED, STEP_PDF, STEP_TEXT
+from docinbox.lib.reader import STEP_PDF, STEP_STRUCTURED, STEP_TEXT
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "fixtures" / "documents"
@@ -13,6 +13,7 @@ DOCS = ROOT / "fixtures" / "documents"
 def _ensure_fixtures():
     if not DOCS.exists() or not any(DOCS.iterdir()):
         import subprocess
+
         subprocess.check_call(["python3", str(ROOT / "scripts" / "write_fixtures.py")])
 
 
@@ -39,11 +40,7 @@ def test_pdf_step():
 
 
 def test_dispatch_serials():
-    text = (
-        "Dispatch Note No: DN-100\n"
-        "2 pcs SER-300 Serial Sensor\n"
-        "Serials: SN001, SN002\n"
-    )
+    text = "Dispatch Note No: DN-100\n2 pcs SER-300 Serial Sensor\nSerials: SN001, SN002\n"
     result = text_rows.parse_text(text, "dispatch")
     assert result["lines"][0]["serials"] == ["SN001", "SN002"]
 

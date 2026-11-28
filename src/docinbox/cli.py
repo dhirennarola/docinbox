@@ -36,13 +36,17 @@ def cmd_read(args):
 
 def cmd_learn(args):
     store = LearnStore(args.learn_store)
-    extracted = _load_json(args.extracted) if args.extracted else process(
-        args.file,
-        args.catalogue,
-        sender=args.sender,
-        customer_codes_path=args.customer_codes,
-        learn_store=store,
-        body_text=args.body or "",
+    extracted = (
+        _load_json(args.extracted)
+        if args.extracted
+        else process(
+            args.file,
+            args.catalogue,
+            sender=args.sender,
+            customer_codes_path=args.customer_codes,
+            learn_store=store,
+            body_text=args.body or "",
+        )
     )
     corrected = _load_json(args.fix)
     count = store.learn_from_correction(args.sender or "", extracted, corrected)
@@ -53,13 +57,15 @@ def cmd_learn(args):
 def cmd_list_senders(args):
     store = LearnStore(args.learn_store)
     for email in store.list_senders():
-        print(email)
+        sys.stdout.write(f"{email}\n")
     return 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="docinbox", description="Read business documents into ERP-ready JSON")
-    parser.add_argument("--learn-store", default=None, help="Path to learned rules JSON (default: ~/.docinbox/learned.json)")
+    parser.add_argument(
+        "--learn-store", default=None, help="Path to learned rules JSON (default: ~/.docinbox/learned.json)"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     read_p = sub.add_parser("read", help="Read one document file")
@@ -82,7 +88,7 @@ def main(argv=None):
     learn_p.add_argument("--customer-codes")
     learn_p.add_argument("--body")
 
-    list_p = sub.add_parser("list-senders", help="List senders with stored rules")
+    sub.add_parser("list-senders", help="List senders with stored rules")
 
     args = parser.parse_args(argv)
     if args.command == "read":

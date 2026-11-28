@@ -1,10 +1,8 @@
+from pathlib import Path
 from unittest.mock import MagicMock
-
-import pytest
 
 from docinbox.lib.ai import AnthropicProvider, parse_reply
 from docinbox.pipeline import process
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,7 +12,17 @@ class FakeProvider:
         return {
             "customer_name": "Alpine Retail",
             "customer_ref": "AI-1",
-            "lines": [{"code": "INT-100", "description": "Blue Widget", "qty": 1, "unit": "pcs", "price": 12.5, "serials": [], "conf": 70}],
+            "lines": [
+                {
+                    "code": "INT-100",
+                    "description": "Blue Widget",
+                    "qty": 1,
+                    "unit": "pcs",
+                    "price": 12.5,
+                    "serials": [],
+                    "conf": 70,
+                }
+            ],
         }
 
 
@@ -42,7 +50,9 @@ def test_ai_called_with_flag(tmp_path):
 
 def test_anthropic_requires_post():
     post = MagicMock()
-    post.return_value.json.return_value = {"content": [{"text": '{"lines":[{"code":"INT-100","description":"X","quantity":1}]}'}]}
+    post.return_value.json.return_value = {
+        "content": [{"text": '{"lines":[{"code":"INT-100","description":"X","quantity":1}]}'}]
+    }
     post.return_value.raise_for_status = lambda: None
     provider = AnthropicProvider("fake-key", "claude-sonnet-5-5", post=post)
     result = provider.extract("INT-100 widget", "order")

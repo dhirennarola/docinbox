@@ -61,7 +61,7 @@ def read_inputs(attachments, body_text="", kind_hint=None):
             shown.append(f"--- {name} ---\n" + _decode(content)[:6000])
     if body_text:
         shown.insert(0, body_text)
-    all_text = "\n".join([body_text or ""] + pdf_texts + plain_texts)
+    all_text = "\n".join([body_text or "", *pdf_texts, *plain_texts])
     names = " ".join(name or "" for name, _content in attachments)
     if kind_hint:
         kind = kind_hint
@@ -80,7 +80,7 @@ def read_inputs(attachments, body_text="", kind_hint=None):
                 result, step = parsed, STEP_PDF
                 break
         if result is None:
-            for text in [body_text or ""] + plain_texts:
+            for text in [body_text or "", *plain_texts]:
                 parsed = parse_text(text, kind)
                 if parsed["lines"]:
                     result, step = parsed, STEP_TEXT

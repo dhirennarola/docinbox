@@ -35,7 +35,9 @@ class LearnStore:
 
     def get_sender(self, email):
         email = (email or "").strip().lower()
-        return self.data.setdefault("senders", {}).setdefault(email, {"rules": {"product": {}, "qty_factor": {}, "price": {}}})
+        return self.data.setdefault("senders", {}).setdefault(
+            email, {"rules": {"product": {}, "qty_factor": {}, "price": {}}}
+        )
 
     def list_senders(self):
         return sorted(self.data.get("senders", {}).keys())
@@ -67,7 +69,7 @@ class LearnStore:
             count += 1
         ext_lines = extracted.get("lines") or []
         cor_lines = corrected.get("lines") or []
-        for ext, cor in zip(ext_lines, cor_lines):
+        for ext, cor in zip(ext_lines, cor_lines, strict=False):
             src_code = _field_value(ext, "source_code") or _field_value(ext, "product_code")
             src_text = _field_value(ext, "description")
             key = _learning_key(src_code, src_text)
@@ -115,4 +117,6 @@ def _num(value):
 
 
 def learning_key(line):
-    return _learning_key(line.get("code") or line.get("source_code", ""), line.get("description") or line.get("source_text", ""))
+    return _learning_key(
+        line.get("code") or line.get("source_code", ""), line.get("description") or line.get("source_text", "")
+    )

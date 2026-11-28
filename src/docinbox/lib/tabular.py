@@ -32,8 +32,10 @@ def rows_from_xlsx(content):
 
     workbook = openpyxl.load_workbook(io.BytesIO(content), data_only=True, read_only=True)
     for sheet in workbook.worksheets:
-        rows = [["" if cell is None else (f"{cell:g}" if isinstance(cell, float) else str(cell)).strip() for cell in row]
-                for row in sheet.iter_rows(values_only=True)]
+        rows = [
+            ["" if cell is None else (f"{cell:g}" if isinstance(cell, float) else str(cell)).strip() for cell in row]
+            for row in sheet.iter_rows(values_only=True)
+        ]
         rows = [row for row in rows if any(row)]
         if rows:
             return rows
@@ -53,7 +55,7 @@ def read_table(rows):
     preamble = "\n".join("  ".join(cell for cell in row if cell) for row in rows[:head_index])
     result = extract_header_fields(preamble)
     lines = []
-    for row in rows[head_index + 1:]:
+    for row in rows[head_index + 1 :]:
         line = roles_lib.line_from_cells(row, roles)
         if line:
             lines.append(line)

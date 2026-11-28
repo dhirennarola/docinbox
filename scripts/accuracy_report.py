@@ -9,9 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 
+from fixtures_data import all_fixtures
+
 from docinbox.accuracy import apply_one_correction_per_sender, score_all
 from docinbox.learn import LearnStore
-from fixtures_data import all_fixtures
 
 CATALOGUE = ROOT / "fixtures" / "catalogue.csv"
 DOCS = ROOT / "fixtures" / "documents"

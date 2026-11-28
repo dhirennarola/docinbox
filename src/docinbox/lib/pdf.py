@@ -10,11 +10,12 @@ def pdf_text(content):
     """Return the text of a PDF. Pieces of text on the same row are joined with three spaces,
     so table columns can be told apart. Returns "" if the PDF has no text layer."""
     from pypdf import PdfReader
+
     try:
         reader = PdfReader(io.BytesIO(content))
         pages = []
         for page in reader.pages:
-            pieces = []
+            pieces: list[tuple[float, float, str]] = []
 
             def visitor(text, cm, tm, font_dict, font_size, pieces=pieces):
                 if text and text.strip():
@@ -31,7 +32,7 @@ def pdf_text(content):
 
 
 def _join_rows(pieces):
-    rows = []
+    rows: list[list] = []
     for x, y, text in sorted(pieces, key=lambda p: (-p[1], p[0])):
         if rows and abs(rows[-1][0] - y) <= ROW_TOLERANCE:
             rows[-1][1].append((x, text))

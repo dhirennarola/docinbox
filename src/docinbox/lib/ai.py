@@ -16,8 +16,8 @@ TIMEOUT = 60
 MAX_TEXT = 15000
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_VERSION = "2023-06-01"
-AI_CONFIDENCE = 70      # a line read by AI is shown for a person to check
-AI_NOT_IN_TEXT = 35     # the value is not in the document text: probably made up
+AI_CONFIDENCE = 70  # a line read by AI is shown for a person to check
+AI_NOT_IN_TEXT = 35  # the value is not in the document text: probably made up
 
 PROMPT = (
     "You read one {what}. Reply with one JSON object and nothing else, in this shape: "
@@ -54,12 +54,19 @@ def parse_reply(content, text):
             continue
         code, description = str(item.get("code") or "").strip(), str(item.get("description") or "").strip()
         seen = any(value and re.sub(r"\W+", "", value.casefold()) in haystack for value in (code, description))
-        lines.append({
-            "code": code, "alt_codes": [], "barcode": "", "description": description, "qty": qty,
-            "unit": str(item.get("unit") or "").lower(), "price": parse_amount(item.get("price")),
-            "serials": [str(s).strip() for s in item.get("serials") or [] if str(s).strip()],
-            "conf": AI_CONFIDENCE if seen else AI_NOT_IN_TEXT,
-        })
+        lines.append(
+            {
+                "code": code,
+                "alt_codes": [],
+                "barcode": "",
+                "description": description,
+                "qty": qty,
+                "unit": str(item.get("unit") or "").lower(),
+                "price": parse_amount(item.get("price")),
+                "serials": [str(s).strip() for s in item.get("serials") or [] if str(s).strip()],
+                "conf": AI_CONFIDENCE if seen else AI_NOT_IN_TEXT,
+            }
+        )
     return {
         "customer_name": str(data.get("party_name") or "").strip(),
         "customer_vat": re.sub(r"[^0-9A-Z]", "", str(data.get("party_vat") or "").upper()),
@@ -76,10 +83,22 @@ class AnthropicProvider:
 
     def extract(self, text, kind):
         system, user = build_prompt(text, kind)
-        response = self.post(ANTHROPIC_URL, timeout=TIMEOUT, headers={
-            "x-api-key": self.api_key, "anthropic-version": ANTHROPIC_VERSION, "content-type": "application/json",
-        }, json={"model": self.model, "max_tokens": 4096, "temperature": 0, "system": system,
-                 "messages": [{"role": "user", "content": user}]})
+        response = self.post(
+            ANTHROPIC_URL,
+            timeout=TIMEOUT,
+            headers={
+                "x-api-key": self.api_key,
+                "anthropic-version": ANTHROPIC_VERSION,
+                "content-type": "application/json",
+            },
+            json={
+                "model": self.model,
+                "max_tokens": 4096,
+                "temperature": 0,
+                "system": system,
+                "messages": [{"role": "user", "content": user}],
+            },
+        )
         response.raise_for_status()
         content = "".join(block.get("text", "") for block in response.json().get("content", []))
         return parse_reply(content, text)
