@@ -1,0 +1,22 @@
+{
+  "name": "dispatch_3",
+  "sender": "dispatch@supplyco.test",
+  "kind": "dispatch",
+  "body_text": "Dispatch note DSP-03\n",
+  "expected": {
+    "partner": "SupplyCo Logistics",
+    "reference": "DSP-03",
+    "layout": "pdf",
+    "lines": [
+      {
+        "product_code": "SER-300",
+        "qty": 2,
+        "unit": "pcs",
+        "serials": [
+          "S3A",
+          "S3B"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocInbox document",
+  "type": "object",
+  "required": ["document_type", "reference", "party", "lines", "totals", "meta"],
+  "properties": {
+    "document_type": { "type": "string", "enum": ["customer_order", "supplier_invoice", "dispatch_note"] },
+    "reference": { "$ref": "#/$defs/field_string" },
+    "party": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/$defs/field_string" },
+        "vat": { "$ref": "#/$defs/field_string" }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_code": { "$ref": "#/$defs/field_string" },
+          "source_code": { "$ref": "#/$defs/field_string" },
+          "description": { "$ref": "#/$defs/field_string" },
+          "quantity": { "$ref": "#/$defs/field_number" },
+          "unit": { "$ref": "#/$defs/field_string" },
+          "price": { "$ref": "#/$defs/field_number" },
+          "serials": { "$ref": "#/$defs/field_string_array" }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "document_total": { "$ref": "#/$defs/field_number" },
+        "lines_sum": { "$ref": "#/$defs/field_number" },
+        "check_ok": { "type": "boolean" }
+      }
+    },
+    "meta": { "type": "object" }
+  },
+  "$defs": {
+    "field_string": {
+      "type": "object",
+      "required": ["value", "confidence", "reason"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "reason": { "type": "string" }
+      }
+    },
+    "field_number": {
+      "type": "object",
+      "required": ["value", "confidence", "reason"],
+      "properties": {
+        "value": { "type": ["number", "null"] },
+        "confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "reason": { "type": "string" }
+      }
+    },
+    "field_string_array": {
+      "type": "object",
+      "required": ["value", "confidence", "reason"],
+      "properties": {
+        "value": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

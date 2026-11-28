@@ -1,0 +1,21 @@
+{
+  "name": "text_2",
+  "sender": "text.buyer@alpine.test",
+  "kind": "order",
+  "body_text": "Customer: Alpine Retail\nVAT: ALP123456\nOrder No: ALP-TEXT-02\n3 pcs A-CODE-100 Item 7731 @ 12.5\n",
+  "expected": {
+    "partner": "Alpine Retail",
+    "reference": "ALP-TEXT-02",
+    "line_count": 1,
+    "layout": "text",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 3,
+        "unit": "pcs",
+        "serials": [],
+        "price": 12.5
+      }
+    ]
+  }
+}

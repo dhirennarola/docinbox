@@ -1,0 +1,4 @@
+Customer: Alpine Retail
+VAT: ALP123456
+Order No: ALP-TEXT-03
+4 pcs A-CODE-100 Item 7731 @ 12.5

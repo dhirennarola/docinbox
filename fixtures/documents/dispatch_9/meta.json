@@ -1,0 +1,22 @@
+{
+  "name": "dispatch_9",
+  "sender": "dispatch@supplyco.test",
+  "kind": "dispatch",
+  "body_text": "",
+  "expected": {
+    "partner": "SupplyCo Logistics",
+    "reference": "DSP-09",
+    "layout": "ubl",
+    "lines": [
+      {
+        "product_code": "SER-300",
+        "qty": 2,
+        "unit": "pcs",
+        "serials": [
+          "S1A",
+          "S1A"
+        ]
+      }
+    ]
+  }
+}

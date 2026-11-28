@@ -1,0 +1,21 @@
+{
+  "name": "xlsx_6",
+  "sender": "xlsx.buyer@alpine.test",
+  "kind": "order",
+  "body_text": "Customer: Alpine Retail\nOrder No: ALP-XLSX-06\n",
+  "expected": {
+    "partner": "Alpine Retail",
+    "reference": "ALP-XLSX-06",
+    "line_count": 1,
+    "layout": "xlsx",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 2,
+        "unit": "box",
+        "serials": [],
+        "price": 12.5
+      }
+    ]
+  }
+}

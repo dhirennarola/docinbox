@@ -1,0 +1,5 @@
+Customer: Alpine Retail
+VAT: ALP123456
+Order No: ALP-TEXT-05
+6 pcs A-CODE-100 Item 7731 @ 12.5
+2 pcs UNKNOWN-999 Mystery Item @ 1.00

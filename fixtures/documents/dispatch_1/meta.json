@@ -1,0 +1,22 @@
+{
+  "name": "dispatch_1",
+  "sender": "dispatch@supplyco.test",
+  "kind": "dispatch",
+  "body_text": "Supplier: SupplyCo Logistics\nVAT: SUP998877\nDispatch Note No: DSP-01\n2 pcs SER-300 Serial Sensor\nSerials: S1A, S1B\n",
+  "expected": {
+    "partner": "SupplyCo Logistics",
+    "reference": "DSP-01",
+    "layout": "text",
+    "lines": [
+      {
+        "product_code": "SER-300",
+        "qty": 2,
+        "unit": "pcs",
+        "serials": [
+          "S1A",
+          "S1B"
+        ]
+      }
+    ]
+  }
+}

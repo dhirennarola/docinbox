@@ -1,0 +1,21 @@
+{
+  "name": "dispatch_10",
+  "sender": "dispatch@supplyco.test",
+  "kind": "dispatch",
+  "body_text": "",
+  "expected": {
+    "partner": "SupplyCo Logistics",
+    "reference": "DSP-10",
+    "layout": "ubl",
+    "lines": [
+      {
+        "product_code": null,
+        "qty": 1,
+        "unit": "pcs",
+        "serials": [
+          "X100"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "csv_6",
+  "sender": "csv.buyer@alpine.test",
+  "kind": "order",
+  "body_text": "Customer: Alpine Retail\nOrder No: ALP-CSV-06\n",
+  "expected": {
+    "partner": "Alpine Retail",
+    "reference": "ALP-CSV-06",
+    "line_count": 1,
+    "layout": "csv",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 2,
+        "unit": "box",
+        "serials": [],
+        "price": 12.5
+      }
+    ]
+  }
+}

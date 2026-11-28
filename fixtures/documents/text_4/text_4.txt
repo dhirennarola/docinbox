@@ -1,0 +1,4 @@
+Customer: Unknown Buyer
+VAT: 
+Order No: ALP-TEXT-04
+5 pcs A-CODE-100 Item 7731 @ 12.5

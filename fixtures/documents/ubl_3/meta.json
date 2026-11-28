@@ -1,0 +1,21 @@
+{
+  "name": "ubl_3",
+  "sender": "ubl.buyer@alpine.test",
+  "kind": "order",
+  "body_text": "",
+  "expected": {
+    "partner": "Alpine Retail",
+    "reference": "ALP-UBL-03",
+    "line_count": 1,
+    "layout": "ubl",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 4,
+        "unit": "pcs",
+        "serials": [],
+        "price": 12.5
+      }
+    ]
+  }
+}
