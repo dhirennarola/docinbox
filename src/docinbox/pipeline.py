@@ -1,5 +1,6 @@
 """Read a file end to end: parse, optional AI, match catalogue, apply learning."""
 
+import logging
 import os
 from pathlib import Path
 
@@ -12,11 +13,17 @@ from .schema import document_to_json
 from .totals import check_totals, extract_document_total
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
+MAX_FILE_BYTES = 25 * 1024 * 1024
+
+logger = logging.getLogger(__name__)
 
 
 def read_path(path, body_text=""):
     """Read one file from disk. Returns raw reader dict."""
     path = Path(path)
+    size = path.stat().st_size
+    if size > MAX_FILE_BYTES:
+        raise ValueError(f"File is too large ({size} bytes). The limit is {MAX_FILE_BYTES} bytes.")
     content = path.read_bytes()
     attachments = [(path.name, content)]
     return reader.read_inputs(attachments, body_text=body_text)
