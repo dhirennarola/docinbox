@@ -23,15 +23,18 @@ def read_document_tool(
     if not cat.is_file():
         return json.dumps({"error": f"Catalogue not found: {catalogue_path}"})
     store = LearnStore(learn_store_path or None)
-    doc = process(
-        path,
-        cat,
-        sender=sender or None,
-        customer_codes_path=customer_codes_path or None,
-        learn_store=store,
-        allow_ai=allow_ai,
-        body_text=body_text,
-    )
+    try:
+        doc = process(
+            path,
+            cat,
+            sender=sender or None,
+            customer_codes_path=customer_codes_path or None,
+            learn_store=store,
+            allow_ai=allow_ai,
+            body_text=body_text,
+        )
+    except ValueError as error:
+        return json.dumps({"error": str(error)})
     return json.dumps(doc, ensure_ascii=False)
 
 
@@ -50,11 +53,11 @@ def list_senders_tool(learn_store_path: str = "") -> str:
 
 def _run():
     try:
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server.mcpserver import MCPServer
     except ImportError as error:
         raise SystemExit("Install docinbox with the mcp extra: pip install 'docinbox[mcp]'") from error
 
-    mcp = FastMCP("docinbox")
+    mcp = MCPServer("docinbox")
     default_store = str(LearnStore().path)
 
     @mcp.tool()

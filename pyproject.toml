@@ -20,10 +20,14 @@ dependencies = [
 [project.optional-dependencies]
 test = [
     "pytest>=8.0",
+    "pytest-cov>=6.0",
     "fpdf2>=2.7",
+    "ruff>=0.8",
+    "mypy>=1.11",
+    "lxml-stubs>=0.5",
 ]
 mcp = [
-    "mcp>=1.0",
+    "mcp>=2",
 ]
 
 [project.scripts]
@@ -40,3 +44,34 @@ include = ["docinbox*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PIE", "ISC", "EXE"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["EXE001", "E402", "SIM117"]
+"src/docinbox/lib/normalize.py" = ["RUF001"]
+"src/docinbox/lib/text_rows.py" = ["RUF001", "E501"]
+"src/docinbox/lib/units.py" = ["RUF001"]
+"tests/fixtures_data.py" = ["E501"]
+"tests/test_mcp.py" = ["SIM117"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/docinbox"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+strict_optional = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "openpyxl"
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["src/docinbox"]
+omit = ["src/docinbox/cli.py"]
