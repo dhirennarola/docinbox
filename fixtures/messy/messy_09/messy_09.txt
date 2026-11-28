@@ -1,0 +1,5 @@
+Customer: Sand Dune Supplies
+Reference MSY-09
+
+* INT-100  x2  Blue Widget
+* SER-300  serial sensor  quantity: three

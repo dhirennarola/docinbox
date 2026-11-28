@@ -1,0 +1,4 @@
+MSY-21
+Customer: Sand Dune Supplies
+
+1 pallet = 10 pcs INT-100  (qty 10) @ 12.5

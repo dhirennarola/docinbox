@@ -1,0 +1,21 @@
+{
+  "name": "messy_10",
+  "kind": "dispatch",
+  "sender": "messy.buyer@fictional.test",
+  "expected": {
+    "partner": "Harbor Traders",
+    "lines": [
+      {
+        "product_code": "SER-300",
+        "qty": 2,
+        "unit": "pcs",
+        "price": 45.0,
+        "serials": [
+          "SN-Alpha",
+          "SN-Beta"
+        ]
+      }
+    ],
+    "reference": "MSY-10"
+  }
+}

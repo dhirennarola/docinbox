@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 from .learn import LearnStore
-from .pipeline import DEFAULT_MODEL, process
+from .lib.ai import DEFAULT_OPENAI_BASE
+from .pipeline import DEFAULT_AI_PROVIDER, DEFAULT_MODEL, process
 
 
 def _load_json(path):
@@ -23,7 +24,9 @@ def cmd_read(args):
         learn_store=store,
         allow_ai=args.allow_ai,
         api_key=args.api_key,
-        model=args.model or DEFAULT_MODEL,
+        model=args.ai_model or DEFAULT_MODEL,
+        ai_provider_kind=args.ai_provider,
+        ai_base_url=args.ai_base_url or None,
         body_text=args.body or "",
     )
     text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
@@ -76,8 +79,23 @@ def main(argv=None):
     read_p.add_argument("--customer-codes", help="CSV mapping sender-specific codes to catalogue codes")
     read_p.add_argument("--body", help="Email body text when the file is an attachment only")
     read_p.add_argument("--allow-ai", action="store_true", help="Allow sending document text to AI when parsing fails")
-    read_p.add_argument("--api-key", help="Anthropic API key (only used with --allow-ai)")
-    read_p.add_argument("--model", default=DEFAULT_MODEL, help="Anthropic model id")
+    read_p.add_argument(
+        "--ai-provider",
+        choices=("openai-compatible", "anthropic"),
+        default=DEFAULT_AI_PROVIDER,
+        help="AI backend (default: anthropic)",
+    )
+    read_p.add_argument(
+        "--ai-base-url",
+        default="",
+        help=f"OpenAI-compatible API base URL (default with --ai-provider openai-compatible: {DEFAULT_OPENAI_BASE})",
+    )
+    read_p.add_argument("--ai-model", default="", help=f"Model id (default: {DEFAULT_MODEL} for anthropic)")
+    read_p.add_argument(
+        "--api-key",
+        default="",
+        help="API key (falls back to DOCINBOX_AI_KEY env; often empty for local Ollama)",
+    )
 
     learn_p = sub.add_parser("learn", help="Store corrections from a fixed JSON file")
     learn_p.add_argument("file", help="Original document (re-read unless --extracted is set)")

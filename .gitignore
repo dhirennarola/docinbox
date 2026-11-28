@@ -9,4 +9,5 @@ dist/
 .coverage
 htmlcov/
 .DS_Store
-/tmp/
+/tmp/.cursor/
+.worktrees/

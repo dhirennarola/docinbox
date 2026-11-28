@@ -1,0 +1,5 @@
+Tax Invoice style but its an order MSY-05
+Customer: Sand Dune Supplies
+
+1x BAR-200  Barcode Sample Part  @ 8.75
+2 boxes SER-300  (2 each)

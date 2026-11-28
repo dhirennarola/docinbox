@@ -1,0 +1,4 @@
+Customer: Sand Dune Supplies ref MSY-27
+
+لون أزرق / Blue Widget
+INT-100  qty 2  USD 12.50

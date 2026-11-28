@@ -1,0 +1,5 @@
+Customer: Sand Dune Supplies
+Order ref MSY-16
+
+INT-100    2    pcs    12,50 EUR
+SER-300    1    each   45,00

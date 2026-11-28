@@ -1,0 +1,8 @@
+ORDER (also second request below — use first block only)
+
+Customer: Harbor Traders | PO MSY-02-A
+INT-100 Blue Widget x 3
+
+---SECOND ORDER---
+Customer: Other Co
+BAR-200 x 99

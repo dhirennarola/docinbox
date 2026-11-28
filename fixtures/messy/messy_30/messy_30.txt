@@ -1,0 +1,5 @@
+Final messy PO MSY-30
+Customer: Harbor Traders
+
+0901234123457  barcode order  qty 2  (maps to INT-100 in catalogue)
+@ 12.50

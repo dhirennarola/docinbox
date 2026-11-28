@@ -58,6 +58,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PIE", "ISC", "EXE"]
 "src/docinbox/lib/text_rows.py" = ["RUF001", "E501"]
 "src/docinbox/lib/units.py" = ["RUF001"]
 "tests/fixtures_data.py" = ["E501"]
+"tests/messy_fixtures_data.py" = ["E501", "RUF001"]
 "tests/test_mcp.py" = ["SIM117"]
 
 [tool.mypy]

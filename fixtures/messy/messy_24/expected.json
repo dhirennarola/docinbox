@@ -1,0 +1,17 @@
+{
+  "name": "messy_24",
+  "kind": "order",
+  "sender": "messy.buyer@fictional.test",
+  "expected": {
+    "partner": "Harbor Traders",
+    "lines": [
+      {
+        "product_code": "BAR-200",
+        "qty": 1,
+        "unit": "pcs",
+        "price": 8.75
+      }
+    ],
+    "reference": "MSY-24"
+  }
+}

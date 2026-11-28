@@ -1,0 +1,4 @@
+order MSY-20
+Customer: Harbor Traders
+
+ALL CAPS BLUE WIDGET INT-100 QTY 1

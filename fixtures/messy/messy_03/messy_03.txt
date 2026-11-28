@@ -1,0 +1,7 @@
+Purchase order MSY-03
+Customer - Sand Dune Supplies
+
+Code | Desc | Qty | Price
+-----|------|-----|------
+INT-100 | Blue Widget | 4 | 12.50
+SER-300 | Serial Sensor | one | 45.00

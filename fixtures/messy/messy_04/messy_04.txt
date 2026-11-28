@@ -1,0 +1,5 @@
+PO MSY-04
+Customer: Harbor Traders
+
+need five (5) of the Blue Widget — cat code INT-100
+unit price twelve point five

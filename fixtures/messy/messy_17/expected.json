@@ -1,0 +1,17 @@
+{
+  "name": "messy_17",
+  "kind": "order",
+  "sender": "messy.buyer@fictional.test",
+  "expected": {
+    "partner": "Harbor Traders",
+    "lines": [
+      {
+        "product_code": "SER-300",
+        "qty": 3,
+        "unit": "pcs",
+        "price": 45.0
+      }
+    ],
+    "reference": "MSY-17"
+  }
+}

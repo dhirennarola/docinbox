@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .learn import LearnStore
-from .pipeline import process
+from .pipeline import DEFAULT_AI_PROVIDER, DEFAULT_MODEL, process
 
 
 def read_document_tool(
@@ -15,6 +15,10 @@ def read_document_tool(
     allow_ai: bool = False,
     learn_store_path: str = "",
     body_text: str = "",
+    ai_provider: str = DEFAULT_AI_PROVIDER,
+    ai_base_url: str = "",
+    ai_model: str = "",
+    api_key: str = "",
 ) -> str:
     path = Path(file_path)
     if not path.is_file():
@@ -32,6 +36,10 @@ def read_document_tool(
             learn_store=store,
             allow_ai=allow_ai,
             body_text=body_text,
+            api_key=api_key or None,
+            model=ai_model or DEFAULT_MODEL,
+            ai_provider_kind=ai_provider,
+            ai_base_url=ai_base_url or None,
         )
     except ValueError as error:
         return json.dumps({"error": str(error)})
@@ -69,10 +77,24 @@ def _run():
         allow_ai: bool = False,
         learn_store_path: str = default_store,
         body_text: str = "",
+        ai_provider: str = DEFAULT_AI_PROVIDER,
+        ai_base_url: str = "",
+        ai_model: str = "",
+        api_key: str = "",
     ) -> str:
         """Read one document from disk and return JSON."""
         return read_document_tool(
-            file_path, catalogue_path, sender, customer_codes_path, allow_ai, learn_store_path, body_text
+            file_path,
+            catalogue_path,
+            sender,
+            customer_codes_path,
+            allow_ai,
+            learn_store_path,
+            body_text,
+            ai_provider,
+            ai_base_url,
+            ai_model,
+            api_key,
         )
 
     @mcp.tool()

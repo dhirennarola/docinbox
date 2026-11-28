@@ -1,0 +1,4 @@
+Customer: Sand Dune Supplies
+PO MSY-14
+
+0.5 dozen INT-100  (treat as 6 pcs) @ 12.5

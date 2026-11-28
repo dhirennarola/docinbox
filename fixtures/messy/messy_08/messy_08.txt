@@ -1,0 +1,4 @@
+MSY-08
+Customer: Harbor Traders
+
+INT-10O Blue Widget qty 2   (letter O not zero in code line — correct SKU INT-100)

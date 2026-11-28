@@ -1,0 +1,4 @@
+Dispatch note MSY-10
+Customer: Harbor Traders
+
+SER-300  2 pcs  serials SN-Alpha SN-Beta

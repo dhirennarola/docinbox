@@ -1,0 +1,6 @@
+Customer: Sand Dune Supplies
+MSY-19
+
+TAB as spaces:
+INT-100	Blue Widget	2	12.50
+BAR-200	Barcode Sample	1	8.75

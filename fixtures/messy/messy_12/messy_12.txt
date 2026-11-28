@@ -1,0 +1,4 @@
+Customer: Sand Dune Supplies — order MSY-12
+
+BAR200 barcode sample  qty 3  (missing dash in code)
+price 8.75 ea

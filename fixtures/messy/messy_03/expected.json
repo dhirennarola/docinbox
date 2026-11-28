@@ -1,0 +1,23 @@
+{
+  "name": "messy_03",
+  "kind": "order",
+  "sender": "messy.buyer@fictional.test",
+  "expected": {
+    "partner": "Sand Dune Supplies",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 4,
+        "unit": "pcs",
+        "price": 12.5
+      },
+      {
+        "product_code": "SER-300",
+        "qty": 1,
+        "unit": "pcs",
+        "price": 45.0
+      }
+    ],
+    "reference": "MSY-03"
+  }
+}

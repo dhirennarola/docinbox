@@ -1,0 +1,23 @@
+{
+  "name": "messy_26",
+  "kind": "order",
+  "sender": "messy.buyer@fictional.test",
+  "expected": {
+    "partner": "Harbor Traders",
+    "lines": [
+      {
+        "product_code": "INT-100",
+        "qty": 2,
+        "unit": "pcs",
+        "price": 12.5
+      },
+      {
+        "product_code": "SER-300",
+        "qty": 3,
+        "unit": "pcs",
+        "price": 45.0
+      }
+    ],
+    "reference": "MSY-26"
+  }
+}

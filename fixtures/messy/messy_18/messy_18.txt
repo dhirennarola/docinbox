@@ -1,0 +1,6 @@
+MSY-18
+Customer — Harbor Traders
+
+part: Blue Widget (INT-100)
+amount: two pieces
+net: 25.00

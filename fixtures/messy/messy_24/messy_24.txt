@@ -1,0 +1,4 @@
+Customer: Harbor Traders
+Order MSY-24
+
+- one (1) × BAR-200 barcode sample @ 8.75

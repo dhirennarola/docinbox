@@ -1,0 +1,23 @@
+{
+  "name": "messy_29",
+  "kind": "order",
+  "sender": "messy.buyer@fictional.test",
+  "expected": {
+    "partner": "Sand Dune Supplies",
+    "lines": [
+      {
+        "product_code": "BAR-200",
+        "qty": 1,
+        "unit": "pcs",
+        "price": 8.75
+      },
+      {
+        "product_code": "INT-100",
+        "qty": 2,
+        "unit": "pcs",
+        "price": 12.5
+      }
+    ],
+    "reference": "MSY-29"
+  }
+}
