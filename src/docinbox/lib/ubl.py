@@ -45,7 +45,11 @@ def parse_ubl(content):
     line_tag, qty_tag = LINE_TAGS[kind_name]
     party = root.find(f"{{*}}{PARTY_TAGS[kind_name]}/{{*}}Party")
     result = {
-        "kind": "dispatch" if kind_name == "DespatchAdvice" else "order",
+        "kind": (
+            "dispatch" if kind_name == "DespatchAdvice"
+            else "invoice" if kind_name == "Invoice"
+            else "order"
+        ),
         "customer_name": _first(party, "{*}PartyName/{*}Name") or _first(party, "{*}PartyLegalEntity/{*}RegistrationName"),
         "customer_vat": "".join(ch for ch in _first(party, "{*}PartyTaxScheme/{*}CompanyID").upper() if ch.isalnum()),
         "customer_ref": _first(root, "{*}ID"),

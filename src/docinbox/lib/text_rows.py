@@ -7,6 +7,7 @@ from .normalize import find_vats, parse_amount
 from .units import UNIT_RE
 
 DISPATCH_WORDS = re.compile(r"dispatch note|despatch|packing (?:slip|list)|delivery note|advance ship|goods receipt|shipping notice", re.I)
+INVOICE_WORDS = re.compile(r"tax invoice|supplier invoice|purchase invoice|vendor invoice|invoice no", re.I)
 SERIAL_LINE = re.compile(
     r"^\s*(?:s/?n|serials?(?:\s*(?:nos?\.?|numbers?))?|lot(?:\s*(?:no\.?|number))?|batch)\s*[:#\-]\s*(.+)$", re.I)
 STOP_LINE = re.compile(r"^\s*(?:sub\s?total|total|grand total|vat\b|tax\b|notes?\b|thank|regards|payment|terms|signature|received by)", re.I)
@@ -36,7 +37,12 @@ def split_serials(text):
 
 
 def detect_kind(text):
-    return "dispatch" if DISPATCH_WORDS.search(text or "") else "order"
+    text = text or ""
+    if DISPATCH_WORDS.search(text):
+        return "dispatch"
+    if INVOICE_WORDS.search(text):
+        return "invoice"
+    return "order"
 
 
 def extract_header_fields(text, kind=None):
