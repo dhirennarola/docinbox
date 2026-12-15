@@ -17,3 +17,7 @@ def test_totals_mismatch():
 def test_extract_total():
     text = "Subtotal 20.00\nGrand Total: 25.50\n"
     assert extract_document_total(text) == 25.5
+
+
+def test_no_total_when_the_document_states_none():
+    assert extract_document_total("2 pcs A-CODE-100 Item 7731 @ 12.5\n") is None

@@ -7,6 +7,13 @@ def test_find_amounts_and_vats():
     assert find_vats("VAT GB123456789") == ["GB123456789"]
 
 
+def test_find_vats_named_on_the_document():
+    assert find_vats("VAT: VEN123456") == ["VEN123456"]
+    assert find_vats("GST No. 123456789") == []
+    assert find_vats("GST No: 123456789") == ["123456789"]
+    assert find_vats("VAT: 12500.00\nVAT: 125000") == []
+
+
 def test_find_dates_dmy():
     found = find_dates("Dated 25/03/2026", order="dmy")
     assert found[0][0] == "2026-03-25"

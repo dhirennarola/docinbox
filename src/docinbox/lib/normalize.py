@@ -141,6 +141,13 @@ VAT_RE = re.compile(
 )
 
 
+# A tax number the document names, in any other country's format, such as "VAT: VEN123456".
+LABELLED_VAT_RE = re.compile(
+    r"\b(?:VAT|GSTIN|GST|TRN|TAX ID|ABN)\b\s*(?:(?:NUMBER|NO|ID|REG(?:ISTRATION)?(?:\s+NO)?)\b\.?)?\s*[:#]\s*"
+    r"([A-Z0-9][A-Z0-9\-]{5,19})(?![.,]?\d)"
+)
+
+
 def fix_ocr_digits(token):
     """OCR often reads 0 as O and 1 as l inside numbers. Fix a letter only when it
     sits among digits, so IE6388047V and IH-21891 stay as they are."""
@@ -264,7 +271,13 @@ def normalize_vat(value):
 
 
 def find_vats(text):
-    return [normalize_vat(m.group(1)) for m in VAT_RE.finditer(text.upper())]
+    upper = text.upper()
+    found = [normalize_vat(m.group(1)) for m in VAT_RE.finditer(upper)]
+    if found:
+        return found
+    named = (normalize_vat(m.group(1)) for m in LABELLED_VAT_RE.finditer(upper))
+    # Letters or 8+ digits, so that a tax amount such as "VAT: 125000" is not taken as a number.
+    return [value for value in named if re.search(r"[A-Z]", value) or len(value) >= 8]
 
 
 def find_currency(text):

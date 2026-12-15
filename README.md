@@ -1,6 +1,6 @@
 # DocInbox
 
-> Built by Dhiren Narola, Full-Stack AI Engineer. Want this on your system? [dhirennarola.com/contact](https://dhirennarola.com/contact?ref=docinbox)
+> Built by Dhiren Narola, Odoo Architect & AI Engineer. Want this on your system? [dhirennarola.com/contact](https://dhirennarola.com/contact?ref=docinbox)
 
 DocInbox is a small open-source Python library that reads business documents and turns them into clean JSON any ERP can import. It works with email text, PDF (text layer), CSV, XLSX, and UBL XML. It does not depend on Odoo, ERPNext, or any one vendor.
 

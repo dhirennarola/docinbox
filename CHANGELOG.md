@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- A tax number that the document names, such as `VAT: VEN123456`, is now read even when it has no European country prefix.
+- A document with no stated total no longer takes its last amount (often a unit price) as the total.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

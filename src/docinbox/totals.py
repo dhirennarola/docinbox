@@ -2,7 +2,7 @@
 
 import re
 
-from .lib.normalize import find_amounts, parse_amount
+from .lib.normalize import parse_amount
 
 
 def _line_extended(price, qty):
@@ -12,24 +12,19 @@ def _line_extended(price, qty):
 
 
 def extract_document_total(text):
-    """Find a grand total or total line in raw text."""
+    """Find the total the document states. An amount that is not called a total is never used."""
     if not text:
         return None
     best = None
     for match in re.finditer(
-        r"(?:grand\s+total|amount\s+due|total\s+(?:due|amount)|\btotal\b)\s*[:#]?\s*([^\n]{1,40})",
+        r"(?:grand\s+total|amount\s+(?:due|payable)|balance\s+due|total\s+(?:due|amount)|\btotal\b)\s*[:#]?\s*([^\n]{1,40})",
         text,
         re.I,
     ):
         value = parse_amount(match.group(1))
         if value is not None and value > 0:
             best = value
-    if best is not None:
-        return best
-    amounts = find_amounts(text)
-    if amounts:
-        return amounts[-1][0]
-    return None
+    return best
 
 
 def check_totals(lines, document_total, tolerance=0.02):
