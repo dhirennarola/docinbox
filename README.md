@@ -201,4 +201,4 @@ pytest
 MIT — see [LICENSE](LICENSE).
 
 ## Need help connecting this to your ERP?
-I'm Dhiren Narola, an independent ERP architect and AI automation engineer (22 live ERP projects in 13 countries). For set-up, custom formats or a full order-to-ERP pipeline at a fixed price, get in touch at **https://dhirennarola.com** or **hello@dhirennarola.com**.
+I'm Dhiren Narola, an independent Odoo architect and AI engineer (25 live ERP projects in 14 countries). For set-up, custom formats or a full order-to-ERP pipeline at a fixed price, get in touch at **https://dhirennarola.com** or **hello@dhirennarola.com**.
